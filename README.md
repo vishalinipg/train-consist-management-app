@@ -181,9 +181,9 @@ With HashSet, the arrangement becomes unpredictable, which is unacceptable for r
 
 So, we need a structure that:
 
-✔ Maintains insertion order
-✔ Supports fast insertion/removal
-✔ Models real train chaining
+- ✔ Maintains insertion order
+- ✔ Supports fast insertion/removal
+- ✔ Models real train chaining
 
 This leads us to LinkedList.
 
@@ -289,15 +289,15 @@ However, a real railway system does not operate using names alone.
 
 Each bogie has important operational attributes such as:
 
-• Seating capacity for passenger bogies
-• Load capacity for goods bogies
-• Safety limits and constraints
+- Seating capacity for passenger bogies
+- Load capacity for goods bogies
+- Safety limits and constraints
 
 With only a Set of strings:
 
-❌ There is no way to associate data with a bogie.
-❌ Capacity information cannot be stored.
-❌ The system cannot perform analytics or validation.
+- ❌ There is no way to associate data with a bogie.
+- ❌ Capacity information cannot be stored.
+- ❌ The system cannot perform analytics or validation.
 
 ### Goal
 
@@ -350,15 +350,15 @@ However, the data is still unordered from a planning perspective.
 
 In real railway operations, administration often needs to:
 
-• Identify high-capacity bogies first.
-• Arrange bogies for optimal usage.
-• Compare passenger capacity across classes.
+- Identify high-capacity bogies first.
+- Arrange bogies for optimal usage.
+- Compare passenger capacity across classes.
 
 With only storage:
 
-❌ Bogies are not ranked.
-❌ There is no logical ordering.
-❌ Planning and reporting become difficult.
+- ❌ Bogies are not ranked.
+- ❌ There is no logical ordering.
+- ❌ Planning and reporting become difficult.
 
 For example, knowing that Sleeper has 72 seats and AC Chair has 56 seats is useful,
 but it is more useful to see them sorted by capacity.
@@ -417,15 +417,15 @@ While sorting organizes data, it does not allow the system to select specific bo
 
 In real railway operations, administrators often need to:
 
-• Display only high-capacity bogies.
-• Exclude low-capacity or special-purpose bogies.
-• Apply business rules dynamically.
+- Display only high-capacity bogies.
+- Exclude low-capacity or special-purpose bogies.
+- Apply business rules dynamically.
 
 Using traditional loops:
 
-❌ Code becomes verbose and imperative.
-❌ Logic is mixed with iteration.
-❌ Harder to read and maintain.
+- ❌ Code becomes verbose and imperative.
+- ❌ Logic is mixed with iteration.
+- ❌ Harder to read and maintain.
 
 For example, manually looping through each bogie to check capacity adds boilerplate code and hides the business intent.
 
@@ -558,15 +558,15 @@ While filtering selects relevant data, the result is still a flat list.
 
 In real railway operations, administration often needs to:
 
-• Separate passenger bogies from goods bogies.
-• Organize bogies by category or class.
-• Produce structured reports instead of raw lists.
+- Separate passenger bogies from goods bogies.
+- Organize bogies by category or class.
+- Produce structured reports instead of raw lists.
 
 With only filtering:
 
-❌ Data is not categorized.
-❌ Reporting becomes difficult.
-❌ Relationships between bogies are not visible.
+- ❌ Data is not categorized.
+- ❌ Reporting becomes difficult.
+- ❌ Relationships between bogies are not visible.
 
 For example, having a list of bogies does not clearly show which are Sleeper, AC Chair, or First Class in grouped form.
 
@@ -686,15 +686,15 @@ While grouping structures the data, it does not provide numerical insight.
 
 In real railway operations, administration often needs to:
 
-• Know the total seating capacity of the train.
-• Estimate passenger handling capability.
-• Perform utilization planning.
+- Know the total seating capacity of the train.
+- Estimate passenger handling capability.
+- Perform utilization planning.
 
 With only grouped lists:
 
-❌ No total metrics are available.
-❌ No aggregation is performed.
-❌ Decision-making lacks quantitative support.
+- ❌ No total metrics are available.
+- ❌ No aggregation is performed.
+- ❌ Decision-making lacks quantitative support.
 
 For example, seeing Sleeper and AC Chair grouped is useful, but it is more useful to know how many total seats the train can offer.
 
@@ -814,20 +814,20 @@ However, all previous use cases assume that the input data is already valid and 
 
 In real railway systems, user input can be:
 
-• Incorrectly formatted.
-• Inconsistent with business rules.
-• Prone to human error.
+- Incorrectly formatted.
+- Inconsistent with business rules.
+- Prone to human error.
 
 For example:
 
-✔ Valid Train ID: TRN-1234
-❌ Invalid Train ID: TRAIN12, TRN12A, 1234-TRN
+- ✔ Valid Train ID: TRN-1234
+- ❌ Invalid Train ID: TRAIN12, TRN12A, 1234-TRN
 
 If such values are accepted blindly:
 
-❌ Data integrity is broken.
-❌ Downstream processing fails.
-❌ Reports become unreliable.
+- ❌ Data integrity is broken.
+- ❌ Downstream processing fails.
+- ❌ Reports become unreliable.
 
 To ensure correctness before processing, the system must validate input formats.
 This leads us to Regular Expressions (Regex) using Pattern and Matcher.
@@ -944,15 +944,15 @@ The system trusted that cargo assignments were always valid.
 
 In real railway logistics, this is dangerous:
 
-• Certain bogie shapes are designed only for specific cargo.
-• Cylindrical bogies are meant for liquids like petroleum.
-• Assigning wrong cargo can cause leaks, fire hazards, or derailment risks.
+- Certain bogie shapes are designed only for specific cargo.
+- Cylindrical bogies are meant for liquids like petroleum.
+- Assigning wrong cargo can cause leaks, fire hazards, or derailment risks.
 
 Without validation:
 
-❌ Unsafe cargo may enter the system.
-❌ Business rules are violated silently.
-❌ The train formation becomes operationally risky.
+- ❌ Unsafe cargo may enter the system.
+- ❌ Business rules are violated silently.
+- ❌ The train formation becomes operationally risky.
 
 For example:
 
@@ -1058,15 +1058,15 @@ While streams improve readability, many developers assume they are always faster
 
 In real systems, performance matters because:
 
-• Trains may have thousands of bogies in data sets.
-• Validation and filtering may run frequently.
-• Inefficient logic can slow down operations.
+- Trains may have thousands of bogies in data sets.
+- Validation and filtering may run frequently.
+- Inefficient logic can slow down operations.
 
 Without measurement:
 
-❌ Developers guess performance instead of proving it.
-❌ Optimization decisions become unreliable.
-❌ The system may choose elegance over efficiency blindly.
+- ❌ Developers guess performance instead of proving it.
+- ❌ Optimization decisions become unreliable.
+- ❌ The system may choose elegance over efficiency blindly.
 
 For example:
 
@@ -1166,15 +1166,15 @@ Tests: Filtering completes and returns expected results.
 In UC13, the system focuses on performance comparison, but it assumes all data is already valid.
 In real railway systems, invalid input can easily enter the system, such as:
 
-• Negative seat capacity.
-• Zero capacity bogies.
-• Corrupted configuration values.
+- Negative seat capacity.
+- Zero capacity bogies.
+- Corrupted configuration values.
 
 If such values are allowed:
 
-❌ Passenger allocation becomes meaningless.
-❌ Safety and reporting break down.
-❌ Bugs propagate silently through later use cases.
+- ❌ Passenger allocation becomes meaningless.
+- ❌ Safety and reporting break down.
+- ❌ Bugs propagate silently through later use cases.
 
 Without validation:
 
@@ -1279,9 +1279,9 @@ However, not all problems occur at construction time.
 
 In a running railway system:
 
-• Cargo may be assigned dynamically.
-• Operators may choose unsafe combinations.
-• Runtime conditions may violate safety policies.
+- Cargo may be assigned dynamically.
+- Operators may choose unsafe combinations.
+- Runtime conditions may violate safety policies.
 
 For example:
 
@@ -1289,15 +1289,15 @@ Assigning petroleum to a rectangular bogie is unsafe, but the system might attem
 
 If runtime exceptions are not handled:
 
-❌ The application may crash unexpectedly.
-❌ Cleanup or logging may never happen.
-❌ The user gets no controlled feedback.
+- ❌ The application may crash unexpectedly.
+- ❌ Cleanup or logging may never happen.
+- ❌ The user gets no controlled feedback.
 
 So beyond throwing exceptions, the system must also catch and manage them safely using structured handling with:
 
-✔ try
-✔ catch
-✔ finally
+- ✔ try
+- ✔ catch
+- ✔ finally
 
 ### Goal
 
@@ -1393,9 +1393,9 @@ Earlier UCs used built-in tools like streams and comparators to sort data.
 
 However:
 
-• Students may not understand how sorting actually works internally.
-• Library methods hide algorithmic logic.
-• Without fundamentals, optimization and debugging become harder.
+- Students may not understand how sorting actually works internally.
+- Library methods hide algorithmic logic.
+- Without fundamentals, optimization and debugging become harder.
 
 For training purposes, the railway system should demonstrate manual sorting logic before using high-level APIs.
 
@@ -1491,15 +1491,15 @@ Tests: {40, 40, 40} remains {40, 40, 40}.
 In UC16, sorting was performed manually using Bubble Sort.
 While useful for learning, Bubble Sort has limitations:
 
-• It is inefficient for large data sets.
-• Time complexity is O(n²).
-• Real systems should not rely on manual algorithms for production.
+- It is inefficient for large data sets.
+- Time complexity is O(n²).
+- Real systems should not rely on manual algorithms for production.
 
 In railway reporting and dashboards:
 
-• Bogie names must be sorted frequently.
-• Output must be fast and reliable.
-• Code should be simple and maintainable.
+- Bogie names must be sorted frequently.
+- Output must be fast and reliable.
+- Code should be simple and maintainable.
 
 Instead of reinventing sorting logic, Java provides highly optimized built-in algorithms.
 
@@ -1593,15 +1593,15 @@ In UC17, bogie names were sorted for reporting, but the system still lacks a way
 
 In real railway operations:
 
-• Operators search bogies for inspection.
-• Maintenance teams locate damaged coaches.
-• Systems must retrieve a bogie quickly.
+- Operators search bogies for inspection.
+- Maintenance teams locate damaged coaches.
+- Systems must retrieve a bogie quickly.
 
 If no search logic exists:
 
-❌ The system can only display all data.
-❌ It cannot pinpoint a specific bogie.
-❌ Manual scanning becomes necessary.
+- ❌ The system can only display all data.
+- ❌ It cannot pinpoint a specific bogie.
+- ❌ Manual scanning becomes necessary.
 
 Before optimizing, the system must first support basic searching, even when data is unsorted.
 That is why UC18 introduces Linear Search.
@@ -1696,15 +1696,15 @@ Tests: Searching "BG101" in {"BG101"} returns true.
 In UC18, the system used Linear Search.
 While simple and reliable, Linear Search has limitations:
 
-• It checks elements one by one.
-• Time complexity is O(n).
-• Performance degrades with large data sets.
+- It checks elements one by one.
+- Time complexity is O(n).
+- Performance degrades with large data sets.
 
 In a real railway system:
 
-• Thousands of bogies may be stored.
-• Searches happen frequently.
-• Slow lookups affect operational speed.
+- Thousands of bogies may be stored.
+- Searches happen frequently.
+- Slow lookups affect operational speed.
 
 Once bogie IDs are sorted, the system can search smarter instead of harder.
 This introduces Binary Search, a divide-and-conquer strategy.
@@ -1835,15 +1835,15 @@ In earlier use cases, searching logic assumed that bogies already exist in the t
 
 However, in real systems:
 
-• Users may try to search before adding any bogies.
-• Empty data structures lead to meaningless searches.
-• Processing should stop early instead of running invalid logic.
+- Users may try to search before adding any bogies.
+- Empty data structures lead to meaningless searches.
+- Processing should stop early instead of running invalid logic.
 
 Without validation, the system might:
 
-• Waste computation.
-• Produce misleading output.
-• Cause runtime errors later in the flow.
+- Waste computation.
+- Produce misleading output.
+- Cause runtime errors later in the flow.
 
 So the system must defend itself before searching.
 
